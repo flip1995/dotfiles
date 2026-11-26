@@ -1,0 +1,38 @@
+# hyprshell config (v4.10.x, config format version 4)
+# Check with: hyprshell config check   |   explain: hyprshell config explain
+# Field reference: https://github.com/H3rmt/hyprshell/blob/v4.10.10/crates/config-lib/src/io/config.rs
+
+version = 4
+
+[windows]
+scale = 8.5
+items_per_row = 5
+
+# Overview = launcher + workspace overview. Tapping Super opens it.
+# Super+Space / Super+/ are bound in hyprland.lua.
+[windows.overview]
+key = "Super_L"
+modifier = "super"
+filter_by = []
+exclude_workspaces = "special:.*"
+
+[windows.overview.launcher]
+default_terminal = "alacritty"
+launch_modifier = "ctrl"   # Ctrl+1..9 picks the n-th result, Ctrl+T runs it in the terminal
+max_items = 5
+show_when_empty = true
+
+# Each table enables a plugin; leave one out to disable it.
+[windows.overview.launcher.plugins.applications]
+[windows.overview.launcher.plugins.calc]
+[windows.overview.launcher.plugins.terminal]
+[windows.overview.launcher.plugins.path]
+[windows.overview.launcher.plugins.websearch]
+[windows.overview.launcher.plugins.actions]
+
+# Alt+Tab window switcher: all windows on all screens and workspaces, most recently used first
+[windows.switch]
+modifier = "alt"
+key = "Tab"
+filter_by = []   # default is ["current_monitor"]
+switch_workspaces = false

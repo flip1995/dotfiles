@@ -1,0 +1,161 @@
+# Ironbar config:
+#   left: workspaces | center: clock, notifications | right: status applets
+# Docs: https://github.com/JakeStanger/ironbar/tree/master/docs
+# Schema (editor completion): https://f.ironb.ar/schema-v0.19.1.json
+
+position = "top"
+anchor_to_edges = true
+height = 32
+popup_autohide = true   # close popups when clicking outside of them
+
+# ---------- left ----------
+
+[[start]]
+type = "workspaces"
+sort = "index"
+
+# ---------- center ----------
+
+[[center]]
+type = "clock"
+format = "%a %b %-d  %H:%M"
+format_popup = "%H:%M:%S"
+
+[[center]]
+type = "notifications"   # needs swaync
+show_count = true
+
+# Next meeting (cosmic-ext-applet-gcal-next): pill + popup, see
+# /usr/share/doc/cosmic-ext-applet-gcal-next/ironbar.toml.
+[[center]]
+type = "custom"
+name = "gcal-next"
+
+[[center.bar]]
+type = "button"
+on_click = "popup:toggle"
+
+[[center.bar.widgets]]
+type = "label"
+label = "#gcal_next_pill"
+
+# The background process; shows nothing. A script module (not a `{{watch:…}}`
+# label) because Ironbar stops those on reload, and keeps one per command
+# even with a bar per monitor.
+[[center.bar.widgets]]
+type = "script"
+class = "gcal-next-daemon"
+mode = "watch"
+cmd = "cosmic-ext-applet-gcal-next --ironbar"
+
+[[center.popup]]
+type = "box"
+orientation = "vertical"
+name = "gcal-next-popup"
+
+# Fixed widths: changing texts must not resize (and re-center) the popup.
+[[center.popup.widgets]]
+type = "label"
+name = "gcal-next-title"
+label = "#gcal_next_title"
+truncate = { mode = "end", length = 36, max_length = 36 }
+
+[[center.popup.widgets]]
+type = "label"
+label = "#gcal_next_time"
+truncate = { mode = "end", length = 36, max_length = 36 }
+
+# Buttons, centered; their labels are colored chips.
+[[center.popup.widgets]]
+type = "box"
+halign = "center"
+
+[[center.popup.widgets.widgets]]
+type = "button"
+label = "#gcal_next_join"
+on_click = "!cosmic-ext-applet-gcal-next --join"
+
+[[center.popup.widgets.widgets]]
+type = "button"
+label = "#gcal_next_refresh"
+on_click = "!cosmic-ext-applet-gcal-next --refresh"
+
+[[center.popup.widgets.widgets]]
+type = "button"
+label = "#gcal_next_settings"
+on_click = "!cosmic-ext-applet-gcal-next --settings"
+
+[[center.popup.widgets]]
+type = "label"
+class = "gcal-next-caption"
+label = "#gcal_next_sync"
+truncate = { mode = "end", length = 36, max_length = 36 }
+
+# ---------- right ----------
+
+[[end]]
+type = "keyboard"
+show_layout = true
+show_caps = false
+show_num = false
+show_scroll = false
+on_click_left = "hyprctl switchxkblayout all next"
+
+[[end]]
+type = "tray"
+
+[[end]]
+type = "volume"
+format = "{icon} {percentage}%"
+
+[[end]]
+type = "network_manager"
+types_whitelist = ["wifi", "ethernet"]   # hide loopback + docker bridges
+on_click_left = "cosmic-settings wireless"   # module has no popup of its own
+
+[[end]]
+type = "battery"
+format = "{percentage}%"
+show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'"
+on_click_left = "cosmic-settings power"
+
+[[end]]
+type = "bluetooth"
+
+[[end]]
+type = "custom"
+class = "power-menu"
+
+[[end.bar]]
+type = "button"
+label = "󰐥"
+on_click = "popup:toggle"
+
+[[end.popup]]
+type = "box"
+orientation = "vertical"
+
+[[end.popup.widgets]]
+type = "button"
+label = "󰌾  Lock"
+on_click = "!loginctl lock-session"
+
+[[end.popup.widgets]]
+type = "button"
+label = "󰤄  Suspend"
+on_click = "!systemctl suspend"
+
+[[end.popup.widgets]]
+type = "button"
+label = "󰍃  Log out"
+on_click = "!hyprctl dispatch 'hl.dsp.exit()'"
+
+[[end.popup.widgets]]
+type = "button"
+label = "󰜉  Restart"
+on_click = "!systemctl reboot"
+
+[[end.popup.widgets]]
+type = "button"
+label = "󰐥  Shut down"
+on_click = "!systemctl poweroff"

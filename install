@@ -31,6 +31,17 @@ ln -s -f "$HOME/dotfiles/spotifyd.conf"         "$HOME/.config/spotifyd/spotifyd
 ln -s -f "$HOME/dotfiles/gdbinit"               "$HOME/.gdbinit"
 ## ripgrep
 ln -s -f "$HOME/dotfiles/ripgreprc"             "$HOME/.ripgreprc"
+## hyprland
+mkdir -p "$HOME/.config/hypr"
+ln -s -f "$HOME/dotfiles/hypr/hyprland.lua"     "$HOME/.config/hypr/hyprland.lua"
+ln -s -f "$HOME/dotfiles/hypr/hypridle.conf"    "$HOME/.config/hypr/hypridle.conf"
+ln -s -f "$HOME/dotfiles/hypr/hyprlock.conf"    "$HOME/.config/hypr/hyprlock.conf"
+## ironbar
+mkdir -p "$HOME/.config/ironbar"
+ln -s -f "$HOME/dotfiles/ironbar/config.toml"   "$HOME/.config/ironbar/config.toml"
+## hyprshell
+mkdir -p "$HOME/.config/hyprshell"
+ln -s -f "$HOME/dotfiles/hyprshell/config.toml" "$HOME/.config/hyprshell/config.toml"
 
 echo "Symlinks successfully created for ~/dotfiles."
 
