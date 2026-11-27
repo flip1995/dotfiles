@@ -65,6 +65,26 @@ command -v nvim >/dev/null 2>&1 && alias svim='sudo nvim' || alias svim='sudo vi
 alias gits='git status'
 ## Tmux easy session attach
 command -v tmux >/dev/null 2>&1 && alias tmuxa='tmux attach -t'
+command -v nvim >/dev/null 2>&1 && alias vim=nvim
+command -v rustup >/dev/null 2>&1 && alias rustdown='for tc in $(rustup toolchain list | grep "nightly-20*"); do rustup toolchain uninstall $tc; done'
+command -v luarocks >/dev/null 2>&1 && export PATH="$(luarocks config home_tree)/bin:$PATH"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init --cmd cd zsh)"
+command -v jj >/dev/null 2>&1 && source <(COMPLETE=zsh jj)
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+
+    # fzf's built-in walker ignores .gitignore. `fd` honours .gitignore/.ignore, so route every
+    # file/directory picker through it to keep ignored paths out.
+    if command -v fd >/dev/null 2>&1; then
+        export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git --strip-cwd-prefix'
+        export FZF_CTRL_T_COMMAND='fd --hidden --exclude .git --strip-cwd-prefix'
+        export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git --strip-cwd-prefix'
+
+        # `**<TAB>` completion uses its own generators rather than the variables above.
+        _fzf_compgen_path() { fd --hidden --exclude .git . "$1" }
+        _fzf_compgen_dir() { fd --type d --hidden --exclude .git . "$1" }
+    fi
+fi
 # watch a list of files/dirs and execute a command on change
 # usage: `watch -f dir_name -c cmd`
 watch() {
@@ -90,15 +110,6 @@ watch() {
         $@
     done
 }
-command -v nvim >/dev/null 2>&1 && alias vim=nvim
-command -v fuck >/dev/null 2>&1 && eval $(thefuck --alias)
-alias rustdown='for tc in $(rustup toolchain list | grep "nightly-20*"); do rustup toolchain uninstall $tc; done'
-
-command -v pyenv >/dev/null 2>&1 && export PYENV_ROOT="$HOME/.pyenv"
-command -v pyenv >/dev/null 2>&1 && export PATH="$PYENV_ROOT/bin:$PATH"
-command -v pyenv >/dev/null 2>&1 && eval "$(pyenv init -)"
-
-command -v luarocks >/dev/null 2>&1 && export PATH="$(luarocks config home_tree)/bin:$PATH"
 
 autoload zkbd
 function zkbd_file() {
@@ -127,25 +138,3 @@ unfunction zkbd_file; unset keyfile ret
 [[ -n "$key[Insert]" ]] && bindkey "$key[Insert]" overwrite-mode
 [[ -n "$key[Backspace]" ]] && bindkey "$key[Backspace]" backward-delete-char
 [[ -n "$key[Delete]" ]] && bindkey "$key[Delete]" delete-char
-
-if command -v fzf >/dev/null 2>&1; then
-    source <(fzf --zsh)
-
-    # fzf's built-in walker ignores .gitignore. `fd` honours .gitignore/.ignore, so route every
-    # file/directory picker through it to keep ignored paths out.
-    if command -v fd >/dev/null 2>&1; then
-        export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git --strip-cwd-prefix'
-        export FZF_CTRL_T_COMMAND='fd --hidden --exclude .git --strip-cwd-prefix'
-        export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git --strip-cwd-prefix'
-
-        # `**<TAB>` completion uses its own generators rather than the variables above.
-        _fzf_compgen_path() { fd --hidden --exclude .git . "$1" }
-        _fzf_compgen_dir() { fd --type d --hidden --exclude .git . "$1" }
-    fi
-fi
-
-command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init --cmd cd zsh)"
-
-command -v plz >/dev/null 2>&1 && source <(plz --completion_script)
-
-command -v jj >/dev/null 2>&1 && source <(COMPLETE=zsh jj)
