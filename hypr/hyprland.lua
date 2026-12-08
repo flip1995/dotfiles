@@ -98,8 +98,14 @@ hl.config({
 })
 
 -- Slide workspaces horizontally
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default", style = "slide" })
-hl.config({ animations = { workspace_wraparound = true } }) -- last -> first slides forward, not all the way back
+-- style "slide left"/"slide right" forces the side the new workspace comes in from.
+local function workspace_animation(style)
+    hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "default", style = style })
+end
+workspace_animation("slide")
+-- last -> first slides forward, not all the way back. Only applies between the lowest and
+-- highest workspace IDs across all screens, so the per-screen swipe gesture handles its own.
+hl.config({ animations = { workspace_wraparound = true } })
 
 -- Windows (open/close/move/resize): 300ms with a short ease-out tail.
 -- The global default is 800ms on a curve that crawls at the end. speed is in 100ms units.
@@ -138,8 +144,15 @@ hl.config({
 -- 4-finger swipe left/right: next/previous workspace on this screen, wrapping around
 -- at the ends. The built-in action = "workspace" swipe follows the fingers
 -- but can't wrap; this one switches once the swipe is done.
-hl.gesture({ fingers = 4, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ workspace = "m+1" })) end })
-hl.gesture({ fingers = 4, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ workspace = "m-1" })) end })
+-- Hyprland picks the slide direction from the workspace IDs, so wrapping around
+-- would slide backwards: force the direction for this one switch.
+local function swipe_workspace(step, enter_from)
+    workspace_animation("slide " .. enter_from)
+    hl.dispatch(hl.dsp.focus({ workspace = step }))
+    workspace_animation("slide")
+end
+hl.gesture({ fingers = 4, direction = "left", action = function() swipe_workspace("m+1", "right") end })
+hl.gesture({ fingers = 4, direction = "right", action = function() swipe_workspace("m-1", "left") end })
 
 ---------------------
 ---- KEYBINDINGS ----
