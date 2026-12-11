@@ -4,7 +4,11 @@ local luasnip = require("luasnip")
 vim.diagnostic.config {
     severity_sort = true,
     virtual_text = { prefix = "●" },
-    jump = { float = true },
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float { bufnr = bufnr, scope = "cursor", focus = false }
+        end,
+    },
 }
 
 cmp.setup {
