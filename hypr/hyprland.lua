@@ -25,6 +25,22 @@ hl.monitor({
     scale    = 1.25,
 })
 
+-- Second desk: Samsung on the left, LG on the right.
+-- Samsung bottom edge sits ~1cm below the LG's: 360 (bottom-aligned) + ~43px (1cm at the LG's ~0.233mm pitch)
+hl.monitor({
+    output   = "desc:Samsung Electric Company T24C370",
+    mode     = "1920x1080@60",
+    position = "0x403",
+    scale    = 1,
+})
+
+hl.monitor({
+    output   = "desc:LG Electronics LG ULTRAGEAR 306MAJM7M628",
+    mode     = "2560x1440@165",
+    position = "1920x0",
+    scale    = 1,
+})
+
 -- Anything else: Hyprland's guess
 hl.monitor({
     output   = "",
