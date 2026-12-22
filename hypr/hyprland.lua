@@ -13,16 +13,16 @@
 hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1200@59.95",
-    position = "3072x528", -- right of the Dell, bottom edges aligned
+    position = "2880x420", -- right of the Dell, bottom edges aligned
     scale    = 1,
 })
 
--- Desk: Dell U2720Q, 3072x1728 logical
+-- Desk: Dell U2723QE, 2880x1620 logical (Hyprland rounds 1.33 to 4/3)
 hl.monitor({
-    output   = "desc:Dell Inc. DELL U2720Q F2CTT83",
+    output   = "desc:Dell Inc. DELL U2723QE 77VXZN3",
     mode     = "3840x2160@60",
     position = "0x0",
-    scale    = 1.25,
+    scale    = 1.33,
 })
 
 -- Second desk: Samsung on the left, LG on the right.
